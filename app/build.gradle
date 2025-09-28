@@ -1,0 +1,73 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.example.myapplication'
+    compileSdk 33
+
+    defaultConfig {
+        applicationId "com.example.myapplication"
+        minSdk 23
+        targetSdk 33
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+
+
+//configurations.all {
+//    resolutionStrategy {
+//        force 'org.pytorch:pytorch_android_lite:1.9.0'
+//    }
+//}
+
+
+// https://zhuanlan.zhihu.com/p/573823739
+configurations {
+    all {
+        exclude group: 'org.pytorch', module: 'pytorch_android_lite'
+    }
+}
+
+
+
+dependencies {
+
+    // error Duplicate class org.pytorch.BuildConfig found in modules jetified-pytorch_android-1.9.0-runtime (org.pytorch:pytorch_android:1.9.0)
+        // and jetified-pytorch_android_lite-1.9.0-runtime (org.pytorch:pytorch_android_lite:1.9.0)
+
+
+    // 包A引用了基础包a，包B引用了基础包b，基础包a和b之间，有某种内在的联系，以致于它们拥有完全相同类名（包含packageName），这时候，Duplicate class的错误就会发生。
+    // library1 和 library2 是项目所依赖的两个库。它们通过使用 implementation 关键字声明。
+    implementation 'org.pytorch:pytorch_android:1.9.0'
+
+    // 这将排除掉 org.pytorch:pytorch_android_lite:1.9.0 的依赖项，以避免冲突
+//    implementation('org.pytorch:pytorch_android:1.9.0') {
+//        exclude group: 'org.pytorch', module: 'pytorch_android_lite'
+//    }
+
+
+    // 它是具有将 android.media.image 和 android.graphics.bitmap 转换为 Tensor 的附加库
+    implementation 'org.pytorch:pytorch_android_torchvision:1.9.0'
+    implementation 'androidx.appcompat:appcompat:1.4.1'
+    implementation 'com.google.android.material:material:1.5.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.3'
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.3'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.4.0'
+}
