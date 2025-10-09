@@ -1,101 +1,131 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
     android:background="#0E0E0E"
     tools:context=".MainActivity">
 
 
-    <ImageView
-        android:id="@+id/imageView"
-        android:layout_width="408dp"
-        android:layout_height="542dp"
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="300pt">
 
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.488"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.583"
-        tools:srcCompat="@tools:sample/avatars" />
+        <TextView
+            android:id="@+id/textmodel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/rounded_corner"
+            android:layout_gravity="top|center"
+            android:layout_marginBottom="4dp"
+            android:hint="  model"
+            android:text="基于DMcount的多种类害虫监测系统 V1.0"
+            android:textColor="@color/white"
+            android:textSize="8pt" />
+
+
+
+        <ImageView
+            android:id="@+id/iv"
+            android:layout_width="wrap_content"
+            android:layout_height="300pt" />
+
+        <TextView
+            android:id="@+id/textlocation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/rounded_corner"
+            android:layout_gravity="bottom"
+            android:layout_marginBottom="4dp"
+            android:hint="  location"
+            android:text=""
+            android:textColor="@color/white"
+            android:textSize="10pt" />
+
+
+    </FrameLayout>
+
+<!--    <ImageView-->
+<!--        android:id="@+id/iv"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="300pt" />-->
 
 <!--    <TextView-->
-<!--        android:id="@+id/textView3"-->
+<!--        android:id="@+id/textlocation"-->
 <!--        android:layout_width="match_parent"-->
 <!--        android:layout_height="wrap_content"-->
-<!--        android:text="TextView"-->
+<!--        android:textSize="10pt"-->
+
+<!--        android:background="@drawable/rounded_corner"-->
+<!--        android:hint="  location"-->
 <!--        android:textColor="@color/white"-->
-<!--        android:textSize="12.0pt"-->
-<!--        app:layout_constraintBottom_toBottomOf="parent"-->
-<!--        app:layout_constraintEnd_toEndOf="parent"-->
-<!--        app:layout_constraintEnd_toStartOf="@id/textView"-->
-<!--        app:layout_constraintHorizontal_bias="0.0"-->
-<!--        app:layout_constraintStart_toStartOf="parent"-->
-<!--        app:layout_constraintTop_toTopOf="parent"-->
-<!--        app:layout_constraintVertical_bias="0.882" />-->
+<!--        android:text="" />-->
 
-    <TextView
-        android:id="@+id/textView"
+
+
+<!--    <Button-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:onClick="Albums"-->
+<!--        android:text="Albums"/>-->
+    <Button
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="wf"
-        android:textColor="@color/white"
-        android:textSize="10.0pt"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/textView2"
-        app:layout_constraintHorizontal_bias="1.0"
+        android:onClick="Albums"
+        android:text="相册"/>
 
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.913" />
+<!--    <Button-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:gravity="center"-->
+<!--        android:onClick="startCamera"-->
+<!--        android:text="startCamera" />-->
 
-    <TextView
-        android:id="@+id/textView2"
+    <Button
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="ff"
-        android:textColor="@color/white"
-        android:textSize="10.0pt"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/textView4"
-        app:layout_constraintHorizontal_bias="0.964"
-        app:layout_constraintStart_toEndOf="@id/textView"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.957" />
+        android:gravity="center"
+        android:onClick="startCamera"
+        android:text="拍照" />
+
+
+
 
     <TextView
-        android:id="@+id/textView4"
+        android:id="@+id/textresult1"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="TextView"
+        android:textSize="12pt"
+
+        android:background="@drawable/rounded_corner"
+        android:hint="  the number result of counting"
         android:textColor="@color/white"
-        android:textSize="10.0pt"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintEnd_toStartOf="parent"
-        app:layout_constraintHorizontal_bias="1.0"
-        app:layout_constraintStart_toEndOf="@id/textView2"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="1.0" />
+        android:text="" />
 
     <TextView
-        android:id="@+id/textView5"
+        android:id="@+id/textwf"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="TextView"
+        android:textSize="10pt"
+
+        android:hint="  the number of whitefries"
         android:textColor="@color/white"
-        android:textSize="18.0pt"
-        app:layout_constraintBottom_toTopOf="@+id/imageView"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/imageView"
-        app:layout_constraintHorizontal_bias="0.951"
-        app:layout_constraintStart_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.0" />
-</androidx.constraintlayout.widget.ConstraintLayout>
+        android:background="@drawable/rounded_corner"
+        android:text="" />
+
+    <TextView
+        android:id="@+id/textff"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:hint="  the number of fruit fries"
+        android:background="@drawable/rounded_corner"
+        android:textColor="@color/white"
+        android:textSize="10pt" />
+
+
+
+
+
+</LinearLayout>

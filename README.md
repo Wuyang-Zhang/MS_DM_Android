@@ -38,6 +38,8 @@ MyApplication/                      ← 项目根目录
 
 ```
 
+This is the original MyApplicationCAMERAL2 project. Note that MyApplication is only the first version.
+
 ## The **core files most frequently modified** in an Android Studio project
 
 ### **AndroidManifest.xml**
@@ -83,7 +85,7 @@ Refer to [here](https://onfix.cn/course/3838?bid=1&mid=28279)（taking Xiaomi 14
 Turn on the developer mode on your phone,
 
 - enable **USB debugging (wired debugging)**, and make sure to turn on the ***USB installation*** option;
--  choose **Wireless debugging**, and use Android Studio’s *Pair using QR code* or *Pair using pairing code*.
+- choose **Wireless debugging**, and use Android Studio’s *Pair using QR code* or *Pair using pairing code*.
 
 Android Studio：
 
@@ -100,23 +102,20 @@ Could not install Gradle distribution from 'https://services.gradle.org/distribu
 The cached zip file C:\Users\ZHIQIN ZHANG\.gradle\wrapper\dists\gradle-8.0-bin\ca5e32bp14vu59qr306oxotwh\gradle-8.0-bin.zip may be corrupted.
 ```
 
-This indicates that the local cache of the **Gradle 8.0** installation package is corrupted or the download was interrupted. Clear the corrupted cache and re-download：        
+This indicates that the local cache of the **Gradle 8.0** installation package is corrupted or the download was interrupted. Clear the corrupted cache and re-download：
 
 1. **Close Android Studio**.
-
 2. Open **PowerShell** in the project root directory and stop the daemon first:
 
    ```powershell
    .\gradlew --stop
    ```
-
 3. Delete the corrupted cache and download lock:
 
    ```powershell
    rd "$env:USERPROFILE\.gradle\wrapper\dists\gradle-8.0-bin" -Recurse -Force
    rd "$env:USERPROFILE\.gradle\wrapper\dl-locks" -Recurse -Force 2>$null
    ```
-
 4. Reopen ***Android Studio*** and click **Sync Project with Gradle Files** to let it re-download.
 
 After reopening, this logo appears;
@@ -136,7 +135,7 @@ Then click **Sync Project with Gradle Files** to start automatic downloading and
  **Android Studio is compiling and packaging the application into an APK, then pushing it to the phone/emulator to launch.** If no error appears afterward, it means the application has started normally.
 
 ```bash
-09/29 00:31:13: Launching 'app' on Xiaomi 23127PN0CC.
+ Launching 'app' on Xiaomi 23127PN0CC.
 Installation did not succeed.
 The application could not be installed: INSTALL_FAILED_USER_RESTRICTED
 
@@ -150,7 +149,7 @@ Failed to launch an application on all devices
 If you encounter the above issue, try turning on the "***USB installation***" option in the ***developer options*** and opening the ***USB installation manager*** to view the applications installed via USB.
 
 ```
-09/29 00:45:21: Launching 'app' on Xiaomi 23127PN0CC.
+: Launching 'app' on Xiaomi 23127PN0CC.
 Install successfully finished in 10 s 165 ms.
 $ adb shell am start -n "com.example.myapplication/com.example.myapplication.MainActivity" -a android.intent.action.MAIN -c android.intent.category.LAUNCHER --splashscreen-show-icon
 Open logcat panel for Xiaomi 23127PN0CC (ad569107)
@@ -158,3 +157,9 @@ Connected to process 16613 on device 'xiaomi-23127pn0cc-ad569107'.
 ```
 
 finish!
+
+If you encounter this problem： `Caused by: org.gradle.api.internal.plugins.PluginApplicationException: Failed to apply plugin 'com.android.internal.application'`., please refer [here](https://blog.csdn.net/weixin_43789311/article/details/112902471) ；
+
+If you encounter this problem： `Intel HAXM is required to run this AVD. HAXM is not installed.  Install Intel HAXM for better emulation performance`.Not yet resolved.
+
+HAXM 是 Android 模拟器的硬件加速工具
