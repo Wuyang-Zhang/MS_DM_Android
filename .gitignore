@@ -13,7 +13,7 @@
 .externalNativeBuild
 .cxx
 local.properties
-/app/src/main/assets/*.pt
+app/src/main/assets/*.pt
 
 
 
