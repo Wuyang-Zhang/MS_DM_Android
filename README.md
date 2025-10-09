@@ -40,6 +40,10 @@ MyApplication/                      ← 项目根目录
 
 This is the original MyApplicationCAMERAL2 project. Note that MyApplication is only the first version.
 
+## Getting started
+
+You can download the weights through [Baidu Netdisk](https://pan.baidu.com/s/1aEh54UrGD1nRuzd_T8YRqA) (fpru) and put them in the `app/src/main/assets path`.
+
 ## The **core files most frequently modified** in an Android Studio project
 
 ### **AndroidManifest.xml**
